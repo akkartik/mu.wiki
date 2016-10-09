@@ -1,1 +1,1 @@
-Welcome to the mu wiki! Here be dragons!
+Welcome to the mu wiki!
