@@ -11,3 +11,4 @@ When we call [socreate](https://github.com/openbsd/src/blob/1bf96e4c5a3205d8c238
 1. What does `sw` in `protosw` stand for?
 2. What does it mean when a function starts with "/*ARGSUSED*/"?
 3. Why is the only implementation of `bind` found in `uipc_syscalls.c`? What does "uipc" stand for? Is it "inter-process communication"?
+4. What does the `...` mean at the end of a C function signature?
