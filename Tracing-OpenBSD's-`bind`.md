@@ -1,4 +1,4 @@
-## Tracing Bind
+## Step-Through Description
 The [regression test](https://github.com/openbsd/src/blob/5271000b44abe23907b73bbb3aa38ddf4a0bce08/regress/sys/kern/bind/bind.c), creates a socket that will use the UNIX internal domain (`AF_INET`) and a datagram communication protocol. The test enables port reuse on this socket with the `SO_REUSEPORT` option passed to `setsockopt` (see `man socket` and `man setsockopt` for details).
 
 We call `bind` on the socket's file descriptor. In order to trace this call, we go to our [syscalls function assignment](https://github.com/openbsd/src/blob/master/sys/kern/syscalls.master#L222), which links 104 (`bind`) to `sys_bind`. `sys_bind`, found in [uipc_syscalls.c](https://github.com/openbsd/src/blob/master/sys/kern/uipc_syscalls.c#L155), parses the syscall arguments (standard for all syscalls), calls `pledge_socket`, and eventually calls `sobind` on the pointer to our socket, the mbuf carrying address information, and the metadata about the process that called this.
