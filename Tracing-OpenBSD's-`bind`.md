@@ -15,7 +15,8 @@ When we call [socreate](https://github.com/openbsd/src/blob/1bf96e4c5a3205d8c238
   - [ ] `socreate`  
   - [ ] `pffindproto`  
   - [ ] `pffindtype`  
-- [ ] Consider reformatting this into an outline or Q&A format.  
+- [ ] Consider reformatting this into an outline or Q&A format.
+- [ ] Add an actual trace of function calls with sample arguments.
 - [ ] Add code blocks for important structs or pieces of code.
 
 ## Questions (Some Stephen-specific)
