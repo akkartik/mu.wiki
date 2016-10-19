@@ -20,7 +20,7 @@ When we call [socreate](https://github.com/openbsd/src/blob/1bf96e4c5a3205d8c238
 - [ ] Add code blocks for important structs or pieces of code.
 
 ## Questions (Some Stephen-specific)
-1. What does `sw` in `protosw` stand for?
-2. What does it mean when a function starts with "/\*ARGSUSED\*/"?
+1. What does `sw` in `protosw` stand for? _[Protocol switch table.](https://github.com/openbsd/src/blob/1917454e4749b1554c7401726ef01443c266afab/sys/sys/protosw.h#L36)_
+2. What does it mean when a function starts with "/\*ARGSUSED\*/"? _[Obsolete hint for lint, looks like.](http://man.openbsd.org/style)_
 3. Why is the only implementation of `bind` found in `uipc_syscalls.c`? What does "uipc" stand for? Is it "inter-process communication"?
-4. What does the `...` mean at the end of a C function signature?
+4. What does the `...` mean at the end of a C function signature? _http://man.openbsd.org/OpenBSD-5.8/varargs.3_
