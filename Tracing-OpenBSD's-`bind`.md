@@ -7,6 +7,16 @@ We call `bind` on the socket's file descriptor. In order to trace this call, we 
 
 When we call [socreate](https://github.com/openbsd/src/blob/1bf96e4c5a3205d8c238b1b17c9f5f96e325fb31/sys/kern/uipc_socket.c#L104), which eventually gets called in [sys_socket](https://github.com/openbsd/src/blob/1bf96e4c5a3205d8c238b1b17c9f5f96e325fb31/sys/kern/uipc_syscalls.c#L71), we call one of two methods, [pffindproto](https://github.com/openbsd/src/blob/5271000b44abe23907b73bbb3aa38ddf4a0bce08/sys/kern/uipc_domain.c#L138) or [pffindtype](https://github.com/openbsd/src/blob/5271000b44abe23907b73bbb3aa38ddf4a0bce08/sys/kern/uipc_domain.c#L122). Both of these methods return a [protosw](https://github.com/openbsd/src/blob/5271000b44abe23907b73bbb3aa38ddf4a0bce08/sys/sys/protosw.h) pointer which includes the `pr_usrreq` function for whatever protocol gets returned. 
 
+TODO:
+[ ] Link unlinked formatted functions to code.
+[ ] Explain how `pr_usrreq` functions get linked to `protosw` instances.
+[ ] Cover the interface to `pr_usrreq`/
+[ ] Add details to descriptions.
+  [ ] `socreate`
+  [ ] `pffindproto`
+  [ ] `pffindtype`
+[ ] Consider reformatting this into an outline or Q&A format.
+
 ## Questions (Here Be Dragons!)
 1. What does `sw` in `protosw` stand for?
 2. What does it mean when a function starts with "/*ARGSUSED*/"?
