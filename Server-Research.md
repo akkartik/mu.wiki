@@ -27,8 +27,9 @@ He highlights the difference between non-blocking and asynchronous I/O. Non-bloc
     In summary, I don't understand why one would use edge-triggering over level-triggering...
 
 ## Questions
-Does OpenBSD have a reasonable async I/O implementation?
-How does Go implement high performance servers? Can goroutines (which are essentially green threads, right?) make the one client per thread model feasible?
+* Does OpenBSD have a reasonable async I/O implementation?
+* How does Go implement high performance servers?  
+  * Can goroutines (which are essentially green threads, right?) make the one client per thread model feasible?
 
 ## Filing Away for Later
 - [Notes on High Performance Server Design](http://pl.atyp.us/content/tech/servers.html): Linked in the original C10K problem article. Describes 4 high-performance bottlenecks for message-handling applications (servers).
