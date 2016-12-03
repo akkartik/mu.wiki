@@ -35,5 +35,5 @@ He highlights the difference between non-blocking and asynchronous I/O. Non-bloc
 - [Notes on High Performance Server Design](http://pl.atyp.us/content/tech/servers.html): Linked in the original C10K problem article. Describes 4 high-performance bottlenecks for message-handling applications (servers).
 - People have built [servers into the kernel](http://www.kegel.com/c10k.html#kio) before. May be worth looking into those implementations to understand whether we're re-treading through Linux's dust.
 - Need to use the web archive to access [this paper about system-wide profiling of non-blocking I/O](http://marc.theaimsgroup.com/?l=freebsd-hackers&m=106718343317930&w=2).
-- Interesting page on [Fast Unix Servers](https://nick-black.com/dankwiki/index.php/Fast_UNIX_Servers). Seems to be in a similar vain to the main C10K page.
+- Interesting page on [Fast Unix Servers](https://nick-black.com/dankwiki/index.php/Fast_UNIX_Servers). Seems to be in a similar vein to the main C10K page.
 - Read the [original paper](https://people.freebsd.org/~jlemon/papers/kqueue.pdf) that describes kqueue and the distinction between edge and level triggerings.
