@@ -1,3 +1,12 @@
+# December 2, 2016
+## Goal
+Compare and contrast `select` and `poll`. Figure out the source of the two following statements from the C10K problem about `select` and `poll` respectively.
+
+>Unfortunately, select() is limited to FD_SETSIZE handles. This limit is compiled in to the standard library and user programs. (Some versions of the C library let you raise this limit at user app compile time.)
+
+>There is no hardcoded limit to the number of file descriptors poll() can handle, but it does get slow about a few thousand, since most of the file descriptors are idle at any one time, and scanning through thousands of file descriptors takes time.
+
+
 # December 1, 2016
 ## Goal
 Summarize [the C10K article](http://www.kegel.com/c10k.html) enough to understand which approaches it describes would benefit from a "rip out the middle man" improvement strategy.
