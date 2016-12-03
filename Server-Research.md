@@ -1,3 +1,6 @@
+# High Level Goal
+Understand enough about the various I/O implementations to decide on a server implementation to start experimenting with.
+
 # December 3, 2016
 ## Goal
 Compare and contrast `select` and `poll` implementations. Figure out the source of the two following statements from the C10K problem about `select` and `poll` respectively.
