@@ -1,11 +1,34 @@
-# December 2, 2016
+# December 3, 2016
 ## Goal
-Compare and contrast `select` and `poll`. Figure out the source of the two following statements from the C10K problem about `select` and `poll` respectively.
+Compare and contrast `select` and `poll` implementations. Figure out the source of the two following statements from the C10K problem about `select` and `poll` respectively.
 
 >Unfortunately, select() is limited to FD_SETSIZE handles. This limit is compiled in to the standard library and user programs. (Some versions of the C library let you raise this limit at user app compile time.)
 
-
 >There is no hardcoded limit to the number of file descriptors poll() can handle, but it does get slow about a few thousand, since most of the file descriptors are idle at any one time, and scanning through thousands of file descriptors takes time.
+
+## Code Map
+#### Select
+- Interface sits in `/usr/src/sys/sys/select.h`.
+  - The header file defines key macros for manipulating the `fd_set` struct, passed as a parameter to `select`. Each `fd_set` struct represents a file descriptor as a bitmask, internally implemented using arrays of unsigned 32 bit integers. The hardcoded (`FD_SETSIZE` equal to 1024) limit on the number of socket descriptors handled by `select` arises because `fd_set` structs store 32 `fd_mask` unsigned integers (32 bits / mask * 32 masks = 1024 bits = 1024 different file descriptors can be represented). In summary, assuming each `fd_set` represents a file descriptors as a single bit in its bitmask set to "1", each `fd_set` is capable of representing 1024 different file descriptors.
+
+    The macros defined in the header file all leverage the fact that dividing a passed-in `fd` by bits-per-file-descriptor (8) tells us the `fd_mask` on which this file descriptor would or does sit. For example, an `fd` equal to 8 sits on the second `fd_mask`, because the first includes fds 0 through 7 (in theory not used, because 0 through 2 are terminal descriptors?). The implementation then uses modulo arithmetic and bitwise operations to set, unset, or clear a bit on the selected bitmask. Modulo arithmetic works here because we only care about the remainder number of bits after we divide by bits-per-file-descriptor to get to the right mask. In our prior example, assuming we wanted to set `fd` 8 on this `fd_set`, we'd modify `fd_mask` 1 (zero-indexed). We'd bitwise OR this `fd_mask` with `1 << 8 % 8 = 0`, setting the first 0 on the bitmask to 1.
+- Implementation lives in `/usr/src/sys/kern/sys_generic.c` (description is a work-in-progress).
+  - Most of `select` just extracts timevalues and converts them to a timespec (or returns an error). Once that's done, it delegates to `dopselect.
+  - `dopselect` 
+
+
+## Questions
+- What's the difference between `select` and `pselect`? 
+  - `pselect` adds the option to specify a default descriptor mask and the timeout as a timespec.
+- The `select` header file specifies `FD_SETSIZE` as 1024 but I don't see what aspect of the implementation prevents us from using more descriptors. The below struct definition (with comments for constant values added) defines the `fd_set` structure that userspace programs pass into `select`.
+
+        #define __NBBY  8                               /* number of bits in a byte */
+        typedef uint32_t __fd_mask;
+        #define __NFDBITS ((unsigned)(sizeof(__fd_mask) * __NBBY)) /* Bits per mask. Should equal 32 / 2^5 assuming the standard 4 byte uint32_t */
+        #define __howmany(x, y) (((x) + ((y) - 1)) / (y)) /* This breaks down to (x / y) + ((y - 1) / y). Is there unsigned int magic going on? What's the point of the second expression? OHHHH, it's because we want to round up if the first expression produces a decimal.
+        typedef struct fd_set {
+              __fd_mask fds_bits[__howmany(FD_SETSIZE, __NFDBITS)]; /* Given my understanding of howmany, I would expect this to return 1024 / 32 + .99999 = 32.999999. What's the point of the .999999? Anyway, this makes sense, the fds_bits array stores 32 __fd_masks, each of which stores 32 bits! */
+        } fd_set;
 
 
 # December 1, 2016
