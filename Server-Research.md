@@ -1,6 +1,6 @@
 # December 1, 2016
 ## Goal
-Summarize the C10K article enough to understand which approaches it describes would benefit from a "rip out the middle man" improvement strategy.
+Summarize [the C10K article](http://www.kegel.com/c10k.html) enough to understand which approaches it describes would benefit from a "rip out the middle man" improvement strategy.
 
 ## Heuristics
 Given that we know we want to use OpenBSD and intend to leverage a "kill the middle layer" strategy, what approach will work best?
