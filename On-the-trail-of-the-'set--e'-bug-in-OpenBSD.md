@@ -9,4 +9,31 @@ When I instrument all calls to `unwind()` while reproducing the bug, I find that
 * when y0.c is newer than y0.o (everything working correctly), control gets to a call to `unwind(LERROR)` at the end of `execute()` (exec.c)
 * when y0.c is older than y0.o (buggy), control instead ends up at a call to `unwind(LEXIT)` at the final call-site in `shell()` (main.c)
 
+---
+
 In the buggy case, it fails to get to `unwind(LEXIT)` because `*xerrok` is 1.
+
+---
+
+I think I see the problem. First some background:
+
+1. `execute()` is a recursive function. Calling it on a list of commands results in recursive calls for each command, calling it on a pipeline or `&&` or `||` of commands results in recursive calls for each pipe stage or branch.
+2. One of the arguments to `execute()` is `int* xerrok` which ripples through (almost) all recursive calls.
+
+The problem, I think is this fragment of code:
+
+```
+case TOR:
+case TAND:
+  rv = execute(t->left, XERROK, xerrok);
+  if ((rv == 0) == (t->type == TAND))
+    rv = execute(t->right, flags & XERROK, xerrok);  // <=== one of the recursive calls
+  else {
+    flags |= XERROK;
+    if (xerrok)
+      *xerrok = 1;  // <=== disable `set -e` for *all* future execution!
+  }
+  break;
+```
+
+Instrumenting some `printf`s confirms that `*xerrok` is set even in subsequent statements in a `for` loop, after the `&&` compound has completed.
