@@ -20,7 +20,7 @@ I think I see the problem. First some background:
 1. `execute()` is a recursive function. Calling it on a list of commands results in recursive calls for each command, calling it on a pipeline or `&&` or `||` of commands results in recursive calls for each pipe stage or branch.
 2. One of the arguments to `execute()` is `int* xerrok` which ripples through (almost) all recursive calls.
 
-The problem, I think is this fragment of code:
+The problem, I think, is this fragment of code:
 
 ```
 case TOR:
