@@ -81,4 +81,4 @@ In any case, `make` output shows that the command for running ksh regression tes
 
 Looks like [no other files were modified alongside exec.c rev 1.50](https://marc.info/?l=openbsd-cvs&m=137089861723907&w=2).
 
-I did uncover [a related change](https://marc.info/?l=openbsd-cvs&m=137072744208172&w=2) from 2 days earlier while searching for it.
+I did uncover [a related change](https://marc.info/?l=openbsd-cvs&m=137072744208172&w=2) from 2 days earlier while searching for it. After some reorg in [Dec 2013](https://marc.info/?l=openbsd-cvs&m=138601680023186&w=2), the current location of `set -e` tests is `obsd-regress.t` (just search for ' -e'). Looks like there's no tests combining `for` loops with `set -e`.
