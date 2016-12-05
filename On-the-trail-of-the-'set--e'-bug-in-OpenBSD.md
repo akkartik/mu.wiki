@@ -55,4 +55,4 @@ Another place where clues may be found is the [CVS history](http://cvsweb.openbs
 
 ---
 
-The `xerrok` parameter was introduced in [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) (*jaredy*, Jan 2009). Since then it's been tweaked just once, in revision 1.50 (*millert*, Jun 2013). That gives me some confidence there may still be a bug here.
+The `xerrok` parameter was introduced in [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) (*jaredy*, Jan 2009). Since then it's been tweaked just once, in revision 1.50 (*millert*, Jun 2013), fixing a bug in precisely the `TAND` case I've been looking at. That gives me some confidence there may still be a bug here.
