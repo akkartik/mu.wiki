@@ -92,3 +92,7 @@ perl th -s obsd-regress.t -p /usr/obj/bin/ksh/ksh -C sh -T /usr/src/regress/bin/
 ```
 
 (`-T` seems to require an absolute path. Is it because `obj` is a symlink?)
+
+---
+
+Nice prompt email response from Todd Miller who added `xerrok` (*millert* above). He concurs that this seems like a bug.
