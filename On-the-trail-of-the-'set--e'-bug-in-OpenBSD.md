@@ -52,3 +52,7 @@ So `execute()` is always called with NULL `xerrok` at the top-most level.
 Why do we even need this variable? Now creating a few test scripts to try to answer that..
 
 Another place where clues may be found is the [CVS history](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c).
+
+---
+
+Most recent time `xerror`-handling was tweaked: [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) by *jaredy*.
