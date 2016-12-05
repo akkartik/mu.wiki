@@ -85,7 +85,7 @@ I did uncover [a related change](https://marc.info/?l=openbsd-cvs&m=137072744208
 
 ---
 
-Ok, I have a short command to run the relevant regression test that currently passes:
+Ok, I have a short command to run the relevant regression test that currently passes from `/usr/src/regress/bin/ksh`:
 
 ```
 perl th -s obsd-regress.t -p /usr/obj/bin/ksh/ksh -C sh -T /usr/src/regress/bin/ksh/obj
