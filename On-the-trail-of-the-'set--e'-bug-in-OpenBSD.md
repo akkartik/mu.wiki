@@ -37,3 +37,16 @@ case TAND:
 ```
 
 Instrumenting some `printf`s confirms that `*xerrok` is set even in subsequent statements in a `for` loop, after the `&&` compound has completed.
+
+---
+
+Took me a while to figure out where in the world `xerrok` is being allocated. Answer: it's internal to `execute()` at the line:
+
+```
+if (xerrok == NULL)
+  xerrok = &dummy;
+```
+
+So `execute()` is always called with NULL `xerrok` at the top-most level.
+
+Why do we even need this variable? Now creating a few test scripts to try to answer that..
