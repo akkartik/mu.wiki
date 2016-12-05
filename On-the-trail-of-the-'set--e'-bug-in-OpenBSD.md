@@ -50,3 +50,5 @@ if (xerrok == NULL)
 So `execute()` is always called with NULL `xerrok` at the top-most level.
 
 Why do we even need this variable? Now creating a few test scripts to try to answer that..
+
+Another place where clues may be found is the [CVS history](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c).
