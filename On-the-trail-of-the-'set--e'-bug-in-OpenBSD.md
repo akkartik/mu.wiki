@@ -55,4 +55,4 @@ Another place where clues may be found is the [CVS history](http://cvsweb.openbs
 
 ---
 
-Most recent time `xerror`-handling was tweaked: [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) by *jaredy*.
+Most recent time `xerrok`-handling was tweaked: [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) by *jaredy*.
