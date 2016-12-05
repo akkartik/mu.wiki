@@ -76,3 +76,9 @@ In any case, `make` output shows that the command for running ksh regression tes
 ```
 /usr/bin/perl /usr/src/regress/bin/ksh/th -s /usr/src/regress/bin/ksh -p /bin/ksh -C pdksh,sh,ksh,posix,posix-upu -T /usr/src/regress/bin/ksh/obj/usr/bin/perl /usr/src/regress/bin/ksh/th -s /usr/src/regress/bin/ksh -p /bin/ksh -C pdksh,sh,ksh,pos
 ```
+
+---
+
+Looks like [no other files were modified alongside exec.c rev 1.50](https://marc.info/?l=openbsd-cvs&m=137089861723907&w=2).
+
+I did uncover [a related change](https://marc.info/?l=openbsd-cvs&m=137072744208172&w=2) from 2 days earlier while searching for it.
