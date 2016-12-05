@@ -16,9 +16,8 @@ Compare and contrast `select` and `poll` implementations. Figure out the source 
 
     The macros defined in the header file all leverage the fact that dividing a passed-in `fd` by bits-per-file-descriptor (8) tells us the `fd_mask` on which this file descriptor would or does sit. For example, an `fd` equal to 8 sits on the second `fd_mask`, because the first includes fds 0 through 7 (in theory not used, because 0 through 2 are terminal descriptors?). The implementation then uses modulo arithmetic and bitwise operations to set, unset, or clear a bit on the selected bitmask. Modulo arithmetic works here because we only care about the remainder number of bits after we divide by bits-per-file-descriptor to get to the right mask. In our prior example, assuming we wanted to set `fd` 8 on this `fd_set`, we'd modify `fd_mask` 1 (zero-indexed). We'd bitwise OR this `fd_mask` with `1 << 8 % 8 = 0`, setting the first 0 on the bitmask to 1.
 - Implementation lives in `/usr/src/sys/kern/sys_generic.c` (description is a work-in-progress).
-  - Most of `select` just extracts timevalues and converts them to a timespec (or returns an error). Once that's done, it delegates to `dopselect.
-  - `dopselect` 
-
+  - Most of `select` just extracts timevalues and converts them to a timespec (or returns an error). Once that's done, it delegates to `dopselect`.
+  - `dopselect`, assuming we ignore all the timespec and retry logic, polls file descriptors to determine if any are ready for data to be read or written at three different priority levels. `dopselect` uses pretty complicated bit-shifting and memory allocations to do so, but I consider those incidental to the *meaning* of the function. The main takeaway here is that `dopselect` uses something called `fo_poll` to do these poll operations. Is this the same or different from `poll`? If it's different (which I'm inclined to say it is), how does it differ? Does `poll` (the sys-call) use it under the hood as well?
 
 ## Questions
 - What's the difference between `select` and `pselect`? 
