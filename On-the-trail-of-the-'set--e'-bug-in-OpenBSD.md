@@ -53,6 +53,6 @@ Why do we even need this variable? Now creating a few test scripts to try to ans
 
 Another place where clues may be found is the [CVS history](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c).
 
-Most recent time `xerrok`-handling was tweaked: [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) by *jaredy* in Jan 2009.
+---
 
-Ah, the variable was created just one commit ago. That gives me confidence there might indeed be a bug here.
+The `xerrok` parameter was introduced in [revision 1.49 of exec.c](http://cvsweb.openbsd.org/cgi-bin/cvsweb/src/bin/ksh/exec.c#rev1.49) (*jaredy*, Jan 2009). Since then it's been tweaked just once, in revision 1.50 (millert, Jun 2013). That gives me some confidence there may still be a bug here.
