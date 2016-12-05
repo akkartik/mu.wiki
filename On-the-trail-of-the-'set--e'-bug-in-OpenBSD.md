@@ -60,3 +60,19 @@ The `xerrok` parameter was introduced in [revision 1.49 of exec.c](http://cvsweb
 ---
 
 Commit 1.50 makes mention of regression tests, and I remember that Stephen showed me where they were: `/usr/src/regress/bin/ksh`.
+
+---
+
+You run the regression tests by running:
+
+```
+/usr/src $ make regression-tests
+```
+
+I'm seeing some failures in my OpenBSD 5.9 release. Maybe because I'm running on zsh?
+
+In any case, `make` output shows that the command for running ksh regression tests is:
+
+```
+/usr/bin/perl /usr/src/regress/bin/ksh/th -s /usr/src/regress/bin/ksh -p /bin/ksh -C pdksh,sh,ksh,posix,posix-upu -T /usr/src/regress/bin/ksh/obj/usr/bin/perl /usr/src/regress/bin/ksh/th -s /usr/src/regress/bin/ksh -p /bin/ksh -C pdksh,sh,ksh,pos
+```
