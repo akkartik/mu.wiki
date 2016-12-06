@@ -96,3 +96,30 @@ perl th -s obsd-regress.t -p /usr/obj/bin/ksh/ksh -C sh -T /usr/src/regress/bin/
 ---
 
 Nice prompt email response from Todd Miller who added `xerrok` (*millert* above). He concurs that this seems like a bug.
+
+---
+
+A little spelunking into the `th` test-handler script in Perl yields a failing regression test:
+
+```
+name: and-list-error-3
+description:
+  Test combination of && and for loop in -e mode
+# file foo0 is absent; foo1 is present
+file-setup: file 644 "foo1"
+# file bar0 is present; bar1 is absent
+file-setup: file 644 "bar0"
+arguments: !-e!
+# first iteration of for loop errors at first branch of &&
+#   execution should continue in spite of -e mode
+# second iteration of for loop errors at second branch of &&
+#   -e mode should trigger exit
+stdin:
+  for f in 0 1
+  do
+    test -f foo$f && test -f bar$f
+  done
+  echo "should not print"
+expected-exit: e != 0
+---
+```
