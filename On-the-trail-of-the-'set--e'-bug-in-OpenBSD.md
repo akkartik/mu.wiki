@@ -172,3 +172,16 @@ This passes my new regression test `and-list-error-3`, but fails `seterror-1`, `
 One thing we *have* achieved: `if (xerrok)` inside `execute()` is utterly unnecessary. `xerrok` is always set if it's NULL on entry.
 
 Miscellaneous annoyance: Motherfucking CVS, where I can't see all the changes made together. I can't revert or stash changes in a group, so juggling these different ideas creates a context switch and causes me to lose state.
+
+---
+
+A new morning, a new plan of attack.
+
+A couple of functions have been useful to run from my base camp at `/usr/src` as part of my debug loop:
+
+```
+$ build() { cd bin/ksh; make; RET=$?; popd; return $RET; }
+$ run_test() { cd regress/bin/ksh; perl th -s obsd-regress.t -p /usr/obj/bin/ksh/ksh -C sh -T /usr/src/regress/bin/ksh/obj; popd; }
+```
+
+Now I can run `build && run_test` to try out any changes I make.
