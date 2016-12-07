@@ -123,3 +123,7 @@ stdin:
 expected-exit: e != 0
 ---
 ```
+
+---
+
+When I rip out the `xerrok` parameter entirely from the `ksh` codebase the above regression test passes. In fact, only two tests fail out of 11 tests for `set -e`: `seterror-1` and `seterror-2`. Both have to do with running an `&&` chain inside an `if`. Looks like the effort to fix `if` broke `for` loops.
