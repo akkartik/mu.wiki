@@ -185,3 +185,20 @@ $ run_test() { cd regress/bin/ksh; perl th -s obsd-regress.t -p /usr/obj/bin/ksh
 ```
 
 Now I can run `build && run_test` to try out any changes I make.
+
+---
+
+Solved. Turns out the answer is this change to `for` loops:
+
+```
+                if (t->type == TFOR) {
++                       save_xerrok = *xerrok;
+                        while (*ap != NULL) {
+                                setstr(global(t->str), *ap++, KSH_UNWIND_ERROR);
++                               /* undo xerrok in all iterations except the last */
++                               *xerrok = save_xerrok;
+                                rv = execute(t->left, flags & XERROK, xerrok);
+                        }
++                       /* ripple xerrok set at final iteration of loop */
+                }
+```
