@@ -129,3 +129,46 @@ expected-exit: e != 0
 When I rip out the `xerrok` parameter entirely from the `ksh` codebase the above regression test passes. In fact, only two tests fail out of 11 tests for `set -e`: `seterror-1` and `seterror-2`. Both have to do with running an `&&` chain inside an `if`. Looks like the effort to fix `if` broke `for` loops.
 
 Now looking more closely at [the *jaredy* (Jared Yanovich) commit](https://marc.info/?l=openbsd-cvs&m=123327168125592&w=2) from Jan 2009.
+
+---
+
+Ok, I'm not smart enough for this. Ideas:
+
+* Rip out `xerrok` entirely. `seterror-1` and `seterror-2` fail.
+* Reset `*xerrok` after each command in `TFOR`. All tests pass(!) but it's too big a sledgehammer; this test fails:
+
+```
+name: seterror-9
+description:
+        The -e flag within a for statement should terminate && or || chains on
+        failure in rightmost command.
+stdin:
+        for f in 0; do true && false; fi
+        true
+arguments: !-e!
+expected-exit: e != 0
+```
+* Replace the `TOR`/`TAND` case with a fragment modeled on `TLIST`; instead of recursing on each command, iterate through all the commands:
+
+```
+case TOR:
+case TAND:
+        while (t->type == TOR || t->type == TAND) {
+                rv = execute(t->left, XERROK, NULL);  // NULL => xerrok: `and-list-error-3` fails; seterror-1 and `seterror-2` pass
+                if ((rv == 0) == (t->type == TOR)) {
+                        flags |= XERROK;
+                        *xerrok = 1;
+                        goto Break;
+                }
+                t = t->right;
+        }
+        rv = execute(t, flags & XERROK, xerrok);
+```
+
+This passes my new regression test `and-list-error-3`, but fails `seterror-1`, `seterror-2` and my new `seterror-9` above. It *feels* closest to an elegant solution, but I need somehow to influence the current unwind before restoring the variable introduced in the *previous* stackframe.
+
+---
+
+One thing we *have* achieved: `if (xerrok)` inside `execute()` is utterly unnecessary. `xerrok` is always set if it's NULL on entry.
+
+Miscellaneous annoyance: Motherfucking CVS, where I can't see all the changes made together. I can't revert or stash changes in a group, so juggling these different ideas creates a context switch and causes me to lose state.
