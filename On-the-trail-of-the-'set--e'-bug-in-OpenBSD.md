@@ -140,11 +140,11 @@ Ok, I'm not smart enough for this. Ideas:
 ```
 name: seterror-9
 description:
-        The -e flag within a for statement should terminate && or || chains on
-        failure in rightmost command.
+  The -e flag within a for statement should terminate && or || chains on
+  failure in rightmost command.
 stdin:
-        for f in 0; do true && false; fi
-        true
+  for f in 0; do true && false; fi
+  true
 arguments: !-e!
 expected-exit: e != 0
 ```
@@ -153,16 +153,16 @@ expected-exit: e != 0
 ```
 case TOR:
 case TAND:
-        while (t->type == TOR || t->type == TAND) {
-                rv = execute(t->left, XERROK, NULL);  // NULL => xerrok: `and-list-error-3` fails; seterror-1 and `seterror-2` pass
-                if ((rv == 0) == (t->type == TOR)) {
-                        flags |= XERROK;
-                        *xerrok = 1;
-                        goto Break;
-                }
-                t = t->right;
-        }
-        rv = execute(t, flags & XERROK, xerrok);
+  while (t->type == TOR || t->type == TAND) {
+    rv = execute(t->left, XERROK, NULL);  // NULL => xerrok: `and-list-error-3` fails; seterror-1 and `seterror-2` pass
+    if ((rv == 0) == (t->type == TOR)) {
+      flags |= XERROK;
+      *xerrok = 1;
+      goto Break;
+    }
+    t = t->right;
+  }
+  rv = execute(t, flags & XERROK, xerrok);
 ```
 
 This passes my new regression test `and-list-error-3`, but fails `seterror-1`, `seterror-2` and my new `seterror-9` above. It *feels* closest to an elegant solution, but I need somehow to influence the current unwind before restoring the variable introduced in the *previous* stackframe.
@@ -191,16 +191,16 @@ Now I can run `build && run_test` to try out any changes I make.
 Solved. Turns out the answer is this change to `for` loops:
 
 ```
-                if (t->type == TFOR) {
-+                       save_xerrok = *xerrok;
-                        while (*ap != NULL) {
-                                setstr(global(t->str), *ap++, KSH_UNWIND_ERROR);
-+                               /* undo xerrok in all iterations except the last */
-+                               *xerrok = save_xerrok;
-                                rv = execute(t->left, flags & XERROK, xerrok);
-                        }
-+                       /* ripple xerrok set at final iteration of loop */
-                }
+    if (t->type == TFOR) {
++     save_xerrok = *xerrok;
+      while (*ap != NULL) {
+        setstr(global(t->str), *ap++, KSH_UNWIND_ERROR);
++       /* undo xerrok in all iterations except the last */
++       *xerrok = save_xerrok;
+        rv = execute(t->left, flags & XERROK, xerrok);
+      }
++     /* ripple xerrok set at final iteration of loop */
+    }
 ```
 
 Now investigating if we need to similarly change `while` and `until` loops as well..
