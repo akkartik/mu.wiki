@@ -204,3 +204,7 @@ Solved. Turns out the answer is this change to `for` loops:
 ```
 
 Now investigating if we need to similarly change `while` and `until` loops as well..
+
+---
+
+Realized after sending out the patch today that I'd never recompiled the entire userspace with my change. Tried that -- and the build turned out to be corrupted yet again. Creating a new server from scratch. This time create a snapshot before messing with it.
