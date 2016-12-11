@@ -12,6 +12,7 @@ Dig into `poll`. Determine if it uses `fo_poll` under the hood and identify how 
 > however, it is possible to only pass in data corresponding to the file
 > descriptors for which events are wanted.  This makes poll() more
 > efficient than select(2) in most cases.
+
 At first this was confusing, but then I realized that the author's referring to `select`'s `fd_set` implementation, which implicitly requires memory to encode all possible file descriptors on each `fd_set`. `poll`, on the other hand, takes a list of structs that encode specific `fd`s as arguments, reducing its memory requirement. It's hard for me to tell whether this actually matters anymore or if it's an artifact of a more bitwise time. Now that I think about it, there's also a runtime benefit in `poll`'s implementation. `select` has to iterate through all *possible* `fd_set`s, whereas `poll` can only look at the ones it knows it cares about. 
 
 # December 3, 2016
