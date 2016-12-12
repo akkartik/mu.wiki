@@ -207,4 +207,8 @@ Now investigating if we need to similarly change `while` and `until` loops as we
 
 ---
 
-Realized after sending out the patch today that I'd never recompiled the entire userspace with my change. Tried that -- and the build turned out to be corrupted yet again. Creating a new server from scratch. This time create a snapshot before messing with it.
+Realized after [sending out the patch today](https://marc.info/?l=openbsd-bugs&m=148134466825168) that I'd never recompiled the entire userspace with my change. Tried that -- and the build turned out to be corrupted yet again. Creating a new server from scratch. This time create a snapshot before messing with it.
+
+---
+
+Yes, the patch is fine. [Accepted](https://marc.info/?l=openbsd-bugs&m=148148003916276) split up into multiple commits: [1](https://marc.info/?l=openbsd-cvs&m=148147752415819) [2](https://marc.info/?l=openbsd-cvs&m=148147786615881) [3](https://marc.info/?l=openbsd-cvs&m=148147829515947) [4](https://marc.info/?l=openbsd-cvs&m=148147856715989) [5](https://marc.info/?l=openbsd-cvs&m=148147992516258) [6](https://marc.info/?l=openbsd-cvs&m=148148667017513). Major commits are 3 for the fix and 5 for the regression test.
