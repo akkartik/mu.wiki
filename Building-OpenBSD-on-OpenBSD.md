@@ -29,3 +29,11 @@ Distilled from:
 * https://www.openbsd.org/faq/faq5.html
 * http://man.openbsd.org/release
 * [List of CVS Mirrors](https://www.openbsd.org/anoncvs.html)
+
+If you mess up your kernel when rebuilding, the build system saves the previous `/bsd` to `/obsd`. You can boot through it using the directions at https://www.openbsd.org/faq/faq8.html#Bootloader. Though you'll need to be quick with the javascript console if you're on a VPS.
+
+Beware, if you run `make install` while `/bsd` is corrupt, you clobber your `/obsd` as well so you may end up with no good kernels. What I do is save an out-of-band backup before I start messing with my kernel:
+
+```bash
+doas mv /bsd /akbsd
+```
