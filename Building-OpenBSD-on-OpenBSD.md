@@ -13,7 +13,7 @@ cd /usr
 # checkout
 cvs -qd anoncvs@anoncvs1.usa.openbsd.org:/cvs checkout -rOPENBSD_5_9 -P src  # or some other tag
 # build kernel (optional)
-cd /usr/src/sys/arch/${ARCH}/conf
+cd /usr/src/sys/arch/$(machine)/conf
 config GENERIC
 cd ../compile/GENERIC
 make clean && make
