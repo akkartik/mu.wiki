@@ -112,11 +112,4 @@ AH, so silly, the problem was that `httpd` will by default return an error if th
 "index.html" file. I added `directory auto index` to "/etc/httpd.conf" and now I'm getting back
 an empty "index.html" file.
 
-## Questions / Thoughts
-Which part of `httpd` handles network communication?
-  - `server_http.c`: The init method for this file takes a `*server` as its only parameter. Initial
-    suspicion is that `server_http` takes a server struct and connects it to http protocol. The
-    question remains who handles the actual network communication though.
-  - `server.c`
-
 
