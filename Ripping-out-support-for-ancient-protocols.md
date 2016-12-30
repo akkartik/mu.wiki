@@ -53,3 +53,16 @@ So it looks like we require, at least for now:
 Easily disabled are just:
 * `mplsdomain`
 * `pfkeydomain`
+
+---
+<a name='inet6domain'></a>
+Focusing on inet6domain next.
+
+Call graph during boot sequence:
+
+`in6_update_ifa`
+* `in6_ifattach_loopback` and `in6_ifattach_linklocal` (from `netinet6/in6_ifattach.c`)
+  * `in6_ifattach`
+    * `ifioctl` and `if_up` (from `net/if.c`)
+* `in6_control` (from `netinet6/in6.c`)
+  * `udp_usrreq` (from `netinet/udp_usrreq.c`)
