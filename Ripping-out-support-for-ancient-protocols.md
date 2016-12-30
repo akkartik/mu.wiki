@@ -56,7 +56,7 @@ Easily disabled are just:
 
 ---
 <a name='inet6domain'></a>
-Focusing on inet6domain next.
+### inet6domain
 
 Call graph during boot sequence:
 
@@ -66,3 +66,9 @@ Call graph during boot sequence:
     * `ifioctl` and `if_up` (from `net/if.c`)
 * `in6_control` (from `netinet6/in6.c`)
   * `udp_usrreq` (from `netinet/udp_usrreq.c`)
+
+---
+<a name='pflogd'></a>
+### pflogd
+
+Disabling [pflogd](https://www.openbsd.org/faq/pf/config.html) is done through [rcctl](http://man.openbsd.org/rcctl) which in turn updates [`/etc/rc.conf`](http://man.openbsd.org/rc.conf.local.8).
