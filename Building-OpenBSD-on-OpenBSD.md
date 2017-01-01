@@ -5,6 +5,8 @@ After you have [[installed OpenBSD|Installing-OpenBSD-on-a-Vultr-Instance]]:
 permit nopass keepenv { PKG_PATH ENV PS1 SSH_AUTH_SOCK } :wheel as root
 ```
 
+([Replace `keepenv` with `setenv` in 6.0.](https://www.openbsd.org/faq/upgrade60.html))
+
 * Run these commands:
 
 ```bash
