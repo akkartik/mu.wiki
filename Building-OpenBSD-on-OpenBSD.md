@@ -11,6 +11,8 @@ permit nopass keepenv { PKG_PATH ENV PS1 SSH_AUTH_SOCK } :wheel as root
 
 ```bash
 doas user mod -G wsrc $LOGNAME  # join the appropriate group
+exit  # and restart, to pick up the new group membership
+
 cd /usr
 # checkout
 cvs -qd anoncvs@anoncvs1.usa.openbsd.org:/cvs checkout -rOPENBSD_5_9 -P src  # or some other tag
@@ -21,6 +23,7 @@ cd ../compile/GENERIC
 make clean && make
 doas make install
 doas shutdown -r now
+
 # build userland
 cd /usr/src && make obj  # make some directories under /usr/obj
 cd /usr/src/etc && doas env DESTDIR=/ make distrib-dirs  # make some more directories
