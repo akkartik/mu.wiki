@@ -2,10 +2,8 @@ After you have [[installed OpenBSD|Installing-OpenBSD-on-a-Vultr-Instance]]:
 * Put this line into `/etc/doas.conf`:
 
 ```
-permit nopass keepenv { PKG_PATH ENV PS1 SSH_AUTH_SOCK } :wheel as root
+permit nopass setenv { PKG_PATH ENV PS1 SSH_AUTH_SOCK } :wheel as root
 ```
-
-([Replace `keepenv` with `setenv` in 6.0.](https://www.openbsd.org/faq/upgrade60.html))
 
 * Run these commands:
 
@@ -25,9 +23,9 @@ doas make install
 doas shutdown -r now
 
 # build userland
-cd /usr/src && make obj  # make some directories under /usr/obj
+cd /usr/src && doas make obj  # make some directories under /usr/obj
 cd /usr/src/etc && doas env DESTDIR=/ make distrib-dirs  # make some more directories
-cd /usr/src && make SUDO=doas build
+cd /usr/src && doas make build
 ```
 
 Distilled from:
