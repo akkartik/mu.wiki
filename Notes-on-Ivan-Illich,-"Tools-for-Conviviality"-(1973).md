@@ -15,7 +15,7 @@ For example, in medicine:
 
 > For a hundred years we have tried to make machines work for men and to school
 > men for life in their service. Now it turns out that machines do not "work"
-> and that people cannot be schooled for a life at the service of machines.The
+> and that people cannot be schooled for a life at the service of machines. The
 > hypothesis on which the experiment was built must now be discarded. The
 > hypothesis was that machines can replace slaves. The evidence shows that,
 > used for this purpose, machines enslave men.
