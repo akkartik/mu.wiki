@@ -355,7 +355,7 @@ separating industrial legal institutions from convivial formal law?
 
 ## V. Handwaving about a solution
 
-> social reconstruction cannot be supportedby a high−powered army, both because
+> social reconstruction cannot be supported by a high−powered army, both because
 > the maintenance of such an army would foil reconstructionand because no such
 > army would be powerful enough. Defense of conviviality is possible only
 > ifundertaken by the people with tools they control.
