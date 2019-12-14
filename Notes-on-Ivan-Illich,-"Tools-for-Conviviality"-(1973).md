@@ -362,7 +362,7 @@ separating industrial legal institutions from convivial formal law?
 
 [pg 67]
 
-[He thinks the catalysis is a crisis. I'm very skeptical of crisis being an
+[He thinks the catalyst is a crisis. I'm very skeptical of crisis being an
 opportunity at such times. Crisis is an opportunity for the charismatic,
 regardless of the story they tell.
 
