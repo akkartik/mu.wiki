@@ -2,7 +2,7 @@
 
 Two watersheds.
 For example, in medicine:
-- 1913: more than 50% chance doctor helps
+- 1913: more than 50% chance doctor is a net positive
 - 1950s: iatrogenic (doctor-induced) diseases, rent-seeking
 
 > At the time of the second watershed, preservation of the sick life of
